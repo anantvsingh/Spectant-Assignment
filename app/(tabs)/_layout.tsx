@@ -66,7 +66,6 @@ export default function TabLayout() {
         />
       </Tabs>
       
-      {/* Floating Button */}
       <View style={styles.floatingButtonContainer}>
         <FloatingTabButton onPress={handleFloatingButtonPress} />
       </View>
@@ -80,7 +79,7 @@ const styles = StyleSheet.create({
   },
   floatingButtonContainer: {
     position: 'absolute',
-    bottom: Platform.OS === 'ios' ? 50 : 70, // Adjust based on tab bar height
+    bottom: 50 , 
     alignSelf: 'center',
     zIndex: 1000,
   },

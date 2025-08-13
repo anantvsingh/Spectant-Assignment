@@ -4,7 +4,7 @@ import { ThemedText } from "./ThemedText"
 import { ThemedView } from "./ThemedView"
 
 export const TaskTile = ({ task,isToday }) => {
-    const { taskName, taskDescription, status, date } = task
+    const { taskName, taskDescription, status } = task
     const getTileColor = (status: string): { textColor: string; bgColor: string } | null => {
         switch (status) {
             case 'Satisfactory':
@@ -56,7 +56,6 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         padding: 8,
-        // flex:1
 
     },
     boldText:{
