@@ -1,50 +1,26 @@
-# Welcome to your Expo app 👋
+# 🚀 React Native Expo App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A cross-platform mobile application built with **React Native** and **Expo**.  
+This project runs on both Android and iOS using a single JavaScript codebase.
 
-## Get started
 
-1. Install dependencies
+## 📦 Prerequisites
 
-   ```bash
-   npm install
-   ```
+Before you begin, ensure you have the following installed:
 
-2. Start the app
+-> Make sure that you have done setup for react native according to your systems(mac or windows).
 
-   ```bash
-   npx expo start
-   ```
+-> If not, follow the step given in the official documentation:-https://reactnative.dev/docs/0.79/environment-setup
 
-In the output, you'll find options to open the app in a
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+1. Clone the repository
+- https://github.com/anantvsingh/Spectant-Assignment.git
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+2. Navigate to the Project Directory
+- cd Spectant-Assignment
 
-## Get a fresh project
+3.Install Dependencies
+- npm install or yarn install
 
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+4. Start the App
+- npx expo start
