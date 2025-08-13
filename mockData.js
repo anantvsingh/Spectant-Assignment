@@ -1,0 +1,105 @@
+export const inspectionData = {
+    equipment: {
+      name: "Fire Pump",
+      id: "TECFI00009",
+      tag: "FIR00009",
+    },
+    inspections: [
+      // January 2025
+      { date: "2025-01-24", taskName: "Task Name", taskDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing", status: "Satisfactory" },
+      { date: "2025-01-25", taskName: "Task Name", taskDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing", status: "Pending" },
+      { date: "2025-01-23", taskName: "Task Name", taskDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing", status: "Failed" },
+      { date: "2025-01-05", taskName: "Task Name 4", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-01-10", taskName: "Task Name 5", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-01-12", taskName: "Task Name 6", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-01-14", taskName: "Task Name 7", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-01-16", taskName: "Task Name 8", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-01-18", taskName: "Task Name 9", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-01-20", taskName: "Task Name 10", taskDescription: "Dummy desc", status: "Satisfactory" },
+  
+      // March 2025
+      { date: "2025-03-01", taskName: "Task Name 1", taskDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing", status: "Satisfactory" },
+      { date: "2025-03-15", taskName: "Task Name 2", taskDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing", status: "Pending" },
+      { date: "2025-03-20", taskName: "Task Name 3", taskDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing", status: "Failed" },
+      { date: "2025-03-05", taskName: "Task Name 4", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-03-08", taskName: "Task Name 5", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-03-10", taskName: "Task Name 6", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-03-12", taskName: "Task Name 7", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-03-18", taskName: "Task Name 8", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-03-22", taskName: "Task Name 9", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-03-25", taskName: "Task Name 10", taskDescription: "Dummy desc", status: "Satisfactory" },
+  
+      // April 2025
+      { date: "2025-04-05", taskName: "Task Name 4", taskDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing", status: "Satisfactory" },
+      { date: "2025-04-10", taskName: "Task Name 5", taskDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing", status: "Pending" },
+      { date: "2025-04-02", taskName: "Task Name 6", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-04-04", taskName: "Task Name 7", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-04-06", taskName: "Task Name 8", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-04-08", taskName: "Task Name 9", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-04-12", taskName: "Task Name 10", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-04-14", taskName: "Task Name 11", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-04-18", taskName: "Task Name 12", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-04-20", taskName: "Task Name 13", taskDescription: "Dummy desc", status: "Satisfactory" },
+  
+      // June 2025
+      { date: "2025-06-12", taskName: "Task Name 6", taskDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing", status: "Failed" },
+      { date: "2025-06-01", taskName: "Task Name 7", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-06-03", taskName: "Task Name 8", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-06-05", taskName: "Task Name 9", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-06-07", taskName: "Task Name 10", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-06-09", taskName: "Task Name 11", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-06-14", taskName: "Task Name 12", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-06-16", taskName: "Task Name 13", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-06-20", taskName: "Task Name 14", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-06-25", taskName: "Task Name 15", taskDescription: "Dummy desc", status: "Failed" },
+  
+      // July 2025
+      { date: "2025-07-01", taskName: "Task Name 7", taskDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing", status: "Satisfactory" },
+      { date: "2025-07-03", taskName: "Task Name 8", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-07-05", taskName: "Task Name 9", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-07-07", taskName: "Task Name 10", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-07-09", taskName: "Task Name 11", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-07-11", taskName: "Task Name 12", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-07-13", taskName: "Task Name 13", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-07-15", taskName: "Task Name 14", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-07-18", taskName: "Task Name 15", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-07-20", taskName: "Task Name 16", taskDescription: "Dummy desc", status: "Satisfactory" },
+  
+      // August 2025
+      { date: "2025-08-13", taskName: "Task Name 15", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-08-14", taskName: "Task Name 8", taskDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing", status: "Pending" },
+      { date: "2025-08-15", taskName: "Task Name 9", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-08-16", taskName: "Task Name 10", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-08-18", taskName: "Task Name 11", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-08-07", taskName: "Task Name 12", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-08-09", taskName: "Task Name 13", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-08-11", taskName: "Task Name 14", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-08-17", taskName: "Task Name 16", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-08-20", taskName: "Task Name 17", taskDescription: "Dummy desc", status: "Pending" },
+  
+      // September 2025
+      { date: "2025-09-20", taskName: "Task Name 9", taskDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing", status: "Failed" },
+      { date: "2025-09-01", taskName: "Task Name 10", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-09-03", taskName: "Task Name 11", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-09-05", taskName: "Task Name 12", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-09-07", taskName: "Task Name 13", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-09-09", taskName: "Task Name 14", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-09-11", taskName: "Task Name 15", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-09-13", taskName: "Task Name 16", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-09-15", taskName: "Task Name 17", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-09-18", taskName: "Task Name 18", taskDescription: "Dummy desc", status: "Failed" },
+  
+      // October 2025
+      { date: "2025-10-10", taskName: "Task Name 10", taskDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing", status: "Satisfactory" },
+      { date: "2025-10-01", taskName: "Task Name 11", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-10-03", taskName: "Task Name 12", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-10-05", taskName: "Task Name 13", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-10-07", taskName: "Task Name 14", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-10-09", taskName: "Task Name 15", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-10-12", taskName: "Task Name 16", taskDescription: "Dummy desc", status: "Satisfactory" },
+      { date: "2025-10-14", taskName: "Task Name 17", taskDescription: "Dummy desc", status: "Pending" },
+      { date: "2025-10-16", taskName: "Task Name 18", taskDescription: "Dummy desc", status: "Failed" },
+      { date: "2025-10-18", taskName: "Task Name 19", taskDescription: "Dummy desc", status: "Satisfactory" },
+    ],
+  };
+  

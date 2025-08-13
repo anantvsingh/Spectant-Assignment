@@ -1,75 +1,228 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
+import { HeaderSection } from '@/components/HeaderSection';
+import { InfoCard } from '@/components/InfoCard';
+import { TaskTile } from '@/components/TaskTile';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import { inspectionData } from '@/mockData';
+import { useCallback, useState } from 'react';
+import { FlatList, RefreshControl, SafeAreaView, StyleSheet, TouchableOpacity, View } from 'react-native';
+
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'
+];
 
 export default function HomeScreen() {
+  const [selectedMonth, setSelectedMonth] = useState(7); 
+  const [selectedYear, setSelectedYear] = useState(2025);
+  const [refreshing, setRefreshing] = useState(false);
+  const onRefresh = async () => {
+    setRefreshing(true);
+    setRefreshing(false);
+  };
+  const navigateMonth = useCallback((direction) => {
+    let newMonth = selectedMonth + direction;
+    let newYear = selectedYear;
+
+    if (newMonth < 0) {
+      newMonth = 11; 
+      newYear -= 1;
+    } else if (newMonth > 11) {
+      newMonth = 0; 
+      newYear += 1;
+    }
+
+    setSelectedMonth(newMonth);
+    setSelectedYear(newYear);
+  }, [selectedMonth, selectedYear]);
+
+  const goToPreviousMonth = useCallback(() => {
+    navigateMonth(-1);
+  }, [navigateMonth]);
+
+  const goToNextMonth = useCallback(() => {
+    navigateMonth(1);
+  }, [navigateMonth]);
+
+  const getInspectionsByMonth = useCallback(() => {
+    return inspectionData.inspections.filter(inspection => {
+      const inspectionDate = new Date(inspection.date);
+      const inspectionMonth = inspectionDate.getMonth();
+      const inspectionYear = inspectionDate.getFullYear();
+      
+      return inspectionMonth === selectedMonth && inspectionYear === selectedYear;
+    });
+  }, [selectedMonth, selectedYear]);
+
+  const renderItem = useCallback(({ item, index }) => {
+    const isToday =() => {
+      const today = new Date();
+      const itemDate = new Date(item.date);
+      console.log('itemDate', itemDate);
+      return (
+        today.getDate() === itemDate.getDate() &&
+        today.getMonth() === itemDate.getMonth() &&
+        today.getFullYear() === itemDate.getFullYear()
+      );
+    };
+  
+    return (
+      <View style={styles.tileContainer}>
+        <ThemedText style={styles.tileIndexText}>{index + 1}</ThemedText>
+        <TaskTile task={item}  isToday={isToday()} />
+      </View>
+    );
+  }, []);
+
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+    <SafeAreaView style={styles.safeArea}>
+      <HeaderSection />
+      <ThemedView style={styles.container}>
+        <ThemedText style={styles.heading}>Inspection History</ThemedText>
+        <InfoCard data={inspectionData.equipment} />
+        
+        <View style={styles.titleSection}>
+          <ThemedText style={styles.titleText}>Inspections</ThemedText>
+          
+          <View style={styles.monthNavigation}>
+            <TouchableOpacity 
+              style={styles.navButton} 
+              onPress={goToPreviousMonth}
+              activeOpacity={0.7}
+            >
+              <ThemedText style={styles.navButtonText}>‹</ThemedText>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={styles.monthContainer}
+              activeOpacity={0.8}
+            >
+              <ThemedText style={styles.monthText}>
+                {MONTHS[selectedMonth]} {selectedYear}
+              </ThemedText>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={styles.navButton} 
+              onPress={goToNextMonth}
+              activeOpacity={0.7}
+            >
+                <ThemedText style={styles.navButtonText}>›</ThemedText>
+                  </TouchableOpacity>
+                </View>
+              </View>
+
+              <FlatList 
+                data={getInspectionsByMonth()}
+                keyExtractor={(item) => item.date} 
+                renderItem={renderItem}
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={styles.listContainer}
+                refreshControl={
+                  <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                }
+                ListEmptyComponent={
+                  <View style={styles.emptyContainer}>
+                    <ThemedText style={styles.emptyText}>
+                      No inspections found for {MONTHS[selectedMonth]} {selectedYear}
+              </ThemedText>
+              <ThemedText style={styles.emptySubText}>
+                Try selecting a different month to view inspections
+              </ThemedText>
+            </View>
+          }
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
+  safeArea: {
+    flex: 1,
+  },
+  container: {
+    flex: 1,
+    paddingHorizontal: 24,
+  },
+  tileContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
     marginBottom: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  tileIndexText: {
+    fontSize: 14,
+    fontWeight: '600',
+    marginRight: 14,
+    minWidth: 20,
+    textAlign: 'center',
+  },
+  heading: {
+    fontSize: 20,
+    textAlign: 'center',
+    fontWeight: '600',
+    marginVertical: 24,
+  },
+  titleSection: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+    marginTop: 8,
+  },
+  titleText: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  monthNavigation: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.05)',
+    borderRadius: 20,
+    paddingHorizontal: 4,
+    paddingVertical: 2,
+  },
+  navButton: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.1)',
+  },
+  navButtonText: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#007AFF',
+  },
+  monthContainer: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 16,
+    marginHorizontal: 4,
+  },
+  monthText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#007AFF',
+  },
+  listContainer: {
+    paddingBottom: 20,
+  },
+  emptyContainer: {
+    paddingVertical: 40,
+    alignItems: 'center',
+  },
+  emptyText: {
+    fontSize: 16,
+    opacity: 0.6,
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+  emptySubText: {
+    fontSize: 14,
+    opacity: 0.4,
+    textAlign: 'center',
   },
 });
